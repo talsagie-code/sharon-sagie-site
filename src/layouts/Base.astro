@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { businessLd } from '../lib/business.js';
 const {
   title = 'שרון שגיא · עיצוב פנים ותכנון הבית',
   description = 'שרון שגיא — סטודיו אישי לעיצוב פנים ותכנון הבית בנופית. הקשבה, התבוננות ותכנון מדויק.',
@@ -9,9 +10,12 @@ const {
   solidNav = false,
   slimFooter = false,
   ogImage = '/assets/og-sharon.jpg',
+  noindex = false,
+  jsonLd = null,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImageUrl = new URL(ogImage, Astro.site).href;
+const ld = [businessLd, jsonLd].filter(Boolean).map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
 ---
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
@@ -20,7 +24,7 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
   <link rel="icon" type="image/png" href="/assets/mark.png" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="he_IL" />
@@ -35,6 +39,7 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImageUrl} />
+  {ld.map((s) => <script is:inline type="application/ld+json" set:html={s}></script>)}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />

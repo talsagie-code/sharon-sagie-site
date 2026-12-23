@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { faqLd } from '../lib/business.js';
 
 // Landing-page images — self-hosted locally (no external/CDN dependency)
 const U = '/uploads/make-it-right';
@@ -52,7 +53,7 @@ const faq = [
   ['מה קורה אם נרצה להמשיך?', 'אם תבחרו להמשיך לליווי מלא בתוך 14 יום ממועד הפגישה – עלות פגישת הייעוץ תקוזז ממחיר התהליך.'],
 ];
 ---
-<Base active="" solidNav={true} ogImage="/assets/og-make-it-right.jpg" title="Make it Right · שרון שגיא" description="פגישת ייעוץ תכנוני ממוקדת לפני רכישת דירה או שיפוץ – שעתיים שיעשו לכם סדר בראש וביטחון בקבלת ההחלטה.">
+<Base active="" solidNav={true} jsonLd={faqLd(faq)} ogImage="/assets/og-make-it-right.jpg" title="Make it Right · שרון שגיא" description="פגישת ייעוץ תכנוני ממוקדת לפני רכישת דירה או שיפוץ – שעתיים שיעשו לכם סדר בראש וביטחון בקבלת ההחלטה.">
 
   <!-- HERO -->
   <header class="mr-hero">

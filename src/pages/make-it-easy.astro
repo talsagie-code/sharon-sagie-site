@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { faqLd } from '../lib/business.js';
 
 // Lead form backend – paste the Google Apps Script Web App URL here after
 // deploying it (see MAKE-IT-EASY-FORM-SETUP.md).
@@ -49,7 +50,7 @@ const faqs = [
 ];
 ---
 
-<Base active="" solidNav={true} ogImage="/assets/og-make-it-easy.jpg" title="Make it Easy · שרון שגיא" description="הפתרון המושלם למי שרוצה לרענן ולשדרג את הבית בתהליך קצר, יעיל וממוקד – בשתי פגישות בלבד.">
+<Base active="" solidNav={true} jsonLd={faqLd(faqs.map((f) => [f.q, f.a]))} ogImage="/assets/og-make-it-easy.jpg" title="Make it Easy · שרון שגיא" description="הפתרון המושלם למי שרוצה לרענן ולשדרג את הבית בתהליך קצר, יעיל וממוקד – בשתי פגישות בלבד.">
   <!-- HERO -->
   <header class="me-hero">
     <div class="me-hero__in">

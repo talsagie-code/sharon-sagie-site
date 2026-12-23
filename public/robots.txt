@@ -1,0 +1,5 @@
+# sharonsagie.design - all search engines and AI assistants are welcome
+User-agent: *
+Allow: /
+
+Sitemap: https://sharonsagie.design/sitemap.xml

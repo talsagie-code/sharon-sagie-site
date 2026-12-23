@@ -1,0 +1,12 @@
+---
+// Its presence makes Cloudflare Pages return a real 404 for unknown addresses.
+// Without it, every missing URL (robots.txt, sitemap.xml...) served the homepage.
+import Base from '../layouts/Base.astro';
+---
+<Base active="" solidNav={true} noindex={true} title="העמוד לא נמצא · שרון שגיא">
+  <header class="page-head reveal">
+    <h1>העמוד לא נמצא</h1>
+    <p>ייתכן שהקישור השתנה או שהוקלד לא נכון.</p>
+    <p><a href="/" class="btn btn-solid">לעמוד הבית</a></p>
+  </header>
+</Base>
